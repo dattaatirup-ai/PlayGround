@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#101a19" />
+  <title>Hearthvale — Nightwatch</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Hearthvale home"><span class="brand-mark">✦</span><span>HEARTHVALE <small>NIGHTWATCH</small></span></a>
+      <div class="season-tag"><span class="season-dot"></span><span id="season-label">THE FIRST SEASON</span></div>
+      <button class="sound-button" id="sound-button" aria-label="Toggle sound" title="Toggle sound">♫ <span>SOUND ON</span></button>
+    </header>
+
+    <section class="game-layout">
+      <section class="play-area" aria-label="Game area">
+        <div class="canvas-wrap">
+          <canvas id="game" width="960" height="600" aria-label="Hearthvale village game"></canvas>
+          <div class="canvas-vignette"></div>
+          <div class="phase-banner" id="phase-banner"><span class="phase-icon">☀</span><span><b id="phase-title">DAY 1</b><small id="phase-subtitle">Gather wood. The dark is coming.</small></span></div>
+          <div class="wave-pill"><span class="wave-skull">✦</span><span id="wave-count">NIGHT 0 / 5</span></div>
+          <div class="quick-hud">
+            <div class="hud-stat"><span class="hud-icon wood-icon">▰</span><span><b id="wood-count">12</b><small>WOOD</small></span></div>
+            <div class="hud-stat"><span class="hud-icon heart-icon">♥</span><span><b id="village-health">100</b><small>VILLAGE</small></span><div class="health-track"><i id="health-fill"></i></div></div>
+          </div>
+          <div class="toast" id="toast" aria-live="polite"></div>
+          <div class="start-screen" id="start-screen">
+            <div class="intro-card">
+              <div class="crest">✦</div>
+              <p class="eyebrow">A LITTLE VILLAGE. A LONG NIGHT.</p>
+              <h1>Stand watch<br /><em>at Hearthvale.</em></h1>
+              <p class="intro-copy">By day, fell the pines and raise a sturdy palisade.<br />By night, draw your sword and keep the shadows out.</p>
+              <button class="primary-button" id="start-button">BEGIN THE WATCH <span>→</span></button>
+              <div class="intro-tip"><span>✦</span> You have 5 nights to protect your home.</div>
+            </div>
+          </div>
+          <div class="end-screen hidden" id="end-screen">
+            <div class="intro-card end-card">
+              <div class="crest" id="end-crest">✦</div>
+              <p class="eyebrow" id="end-eyebrow">THE WATCH IS OVER</p>
+              <h2 id="end-title">Hearthvale stands.</h2>
+              <p class="intro-copy" id="end-copy">The first light finds the village safe.</p>
+              <button class="primary-button" id="restart-button">PLAY AGAIN <span>↻</span></button>
+            </div>
+          </div>
+          <div class="mobile-controls" id="mobile-controls" aria-label="Touch controls">
+            <div class="dpad"><button data-move="up">▲</button><div><button data-move="left">◀</button><button data-move="down">▼</button><button data-move="right">▶</button></div></div>
+            <div class="touch-actions"><button id="touch-use">CHOP <span>E</span></button><button id="touch-attack">SLASH <span>⚔</span></button></div>
+          </div>
+        </div>
+        <div class="play-footer"><span><i class="online-dot"></i> <b>HEARTHVALE IS COUNTING ON YOU</b></span><span id="hint-text">Walk to a tree and press <kbd>E</kbd> to chop</span></div>
+      </section>
+
+      <aside class="side-panel">
+        <div class="panel-topline"><span class="tiny-star">✦</span> FIELD NOTES <span class="note-rule"></span></div>
+        <div class="day-card">
+          <div class="day-heading"><div><p>THE WATCH</p><h2 id="day-number">Day 1</h2></div><div class="sun-mark" id="sun-mark">☀</div></div>
+          <div class="time-row"><span id="time-label">SUN HIGH</span><b id="clock-label">00:50</b></div>
+          <div class="time-track"><i id="time-fill"></i></div>
+          <p class="day-caption" id="day-caption">A quiet moment to prepare.</p>
+        </div>
+        <div class="village-card">
+          <div class="section-heading"><span>YOUR VILLAGE</span><span class="mini-heart">♥</span></div>
+          <div class="village-status"><span>Hearth health</span><b><span id="panel-health">100</span><small> / 100</small></b></div>
+          <div class="health-track wide"><i id="panel-health-fill"></i></div>
+          <div class="village-status wall-status"><span>Palisade</span><b id="wall-label">0 / 8 built</b></div>
+          <div class="wall-pips" id="wall-pips"></div>
+        </div>
+        <div class="build-card">
+          <div class="section-heading"><span>BUILD & REPAIR</span><span class="hammer">⚒</span></div>
+          <button class="build-action" id="build-button"><span class="action-icon">▤</span><span><b>Raise palisade</b><small>Protect a weak side</small></span><span class="cost">8 <i>▰</i></span></button>
+          <button class="build-action repair-action" id="repair-button"><span class="action-icon">✚</span><span><b>Repair the hearth</b><small>Restore 20 health</small></span><span class="cost">6 <i>▰</i></span></button>
+          <p class="build-note" id="build-note">Select an empty wall marker in the village.</p>
+        </div>
+        <div class="controls-card">
+          <div class="section-heading"><span>HOW TO SURVIVE</span><span class="sparkle">✧</span></div>
+          <div class="control-row"><kbd>W A S D</kbd><span>Move around the village</span></div>
+          <div class="control-row"><kbd>E</kbd><span>Chop a nearby tree</span></div>
+          <div class="control-row"><kbd>SPACE</kbd><span>Swing your sword</span></div>
+          <div class="control-row"><kbd>CLICK</kbd><span>Build at an empty marker</span></div>
+        </div>
+        <div class="motto"><span>“</span> The brave are not without fear.<br />They simply keep the lantern lit. <span>”</span></div>
+      </aside>
+    </section>
+    <footer class="bottom-bar"><span>✦ &nbsp; A HANDCRAFTED TALE OF WOOD & WILDS</span><span>PROTECT THE HEARTH. SURVIVE THE NIGHT.</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
